@@ -1,0 +1,37 @@
+name: TikTok Ads - Extração de Custos
+
+on:
+  # Executar de hora em hora
+  schedule:
+    - cron: '0 * * * *'  # A cada hora no minuto 0
+  
+  # Permitir execução manual
+  workflow_dispatch:
+
+jobs:
+  extract-tiktok-costs:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+      
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      
+      - name: Instalar dependências
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Executar extração de dados
+        run: python extract_tiktok_costs.py
+      
+      - name: Notificar em caso de falha
+        if: failure()
+        run: |
+          echo "❌ Falha na extração de dados do TikTok Ads"
+          echo "Verifique os logs acima para mais detalhes"
