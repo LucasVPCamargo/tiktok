@@ -45,7 +45,7 @@ DB_CONFIG = {
 
 # ===== CONFIGURAÇÕES DE DATA =====
 hoje = datetime.now()
-data_inicio = (hoje - timedelta(days=3)).strftime('%Y-%m-%d')
+data_inicio = (hoje - timedelta(days=1)).strftime('%Y-%m-%d')
 data_fim = hoje.strftime('%Y-%m-%d')
 
 class TikTokCostExtractor:

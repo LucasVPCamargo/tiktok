@@ -27,8 +27,13 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
       
-      - name: Executar extração de dados
+      - name: Executar extração de custos
         run: python extract_tiktok_costs.py
+      
+      - name: Executar extração de acessos
+        env:
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: python extract_tiktok_acessos.py
       
       - name: Notificar em caso de falha
         if: failure()
