@@ -1,4 +1,4 @@
-name: TikTok Ads - Extração de Custos
+name: TikTok Ads - Extração de Acessos
 
 on:
   # Executar de hora em hora
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  extract-tiktok-costs:
+  extract-tiktok-acessos:
     runs-on: ubuntu-latest
     
     steps:
@@ -26,9 +26,6 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install -r requirements.txt
-      
-      - name: Executar extração de custos
-        run: python extract_tiktok_costs.py
       
       - name: Executar extração de acessos
         env:
