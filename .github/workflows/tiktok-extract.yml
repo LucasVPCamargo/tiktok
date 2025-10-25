@@ -1,11 +1,11 @@
 name: TikTok Ads - Extração de Acessos
 
 on:
-  # Executar de hora em hora
-  schedule:
-    - cron: '0 * * * *'  # A cada hora no minuto 0
+  # Executar de hora em hora - PAUSADO
+  # schedule:
+  #   - cron: '0 * * * *'  # A cada hora no minuto 0
   
-  # Permitir execução manual
+  # Permitir execução manual (mantido caso precise)
   workflow_dispatch:
 
 jobs:
